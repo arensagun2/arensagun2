@@ -1,0 +1,249 @@
+.site-nav {
+    position: fixed;
+    z-index: 100;
+}
+
+.site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.site-nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ---------- Top bar ---------- */
+.site-nav--top {
+    top: 1rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: calc(100% - 2rem);
+    max-width: 1100px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+    border-radius: 999px;
+    background: transparent;
+}
+
+.nav-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-strong) !important;
+}
+
+.nav-brand span {
+    color: var(--accent);
+}
+
+.site-nav--top ul {
+    gap: 0.25rem;
+}
+
+.nav-link {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted) !important;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent) !important;
+    background: rgba(var(--accent-rgb), 0.08);
+}
+
+/* ---------- Side table of contents ---------- */
+.site-nav--side {
+    left: 2rem;
+    top: 0;
+    bottom: 0;
+    margin: auto 0;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.site-nav--side ul {
+    flex-direction: column;
+    gap: 0.15rem;
+    border-left: 1px solid rgba(var(--accent-rgb), 0.15);
+}
+
+.toc-heading {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-subtle);
+}
+
+.toc-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.75rem 0.4rem 0;
+    font-size: 14px;
+    color: var(--text-subtle) !important;
+    transition: color 0.2s ease;
+}
+
+.toc-link:hover,
+.toc-link.is-active {
+    color: var(--accent) !important;
+}
+
+.toc-link.is-active .toc-label {
+    font-weight: 600;
+}
+
+.toc-label {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Marker sits on the left rail */
+.toc-marker {
+    position: relative;
+    width: 2px;
+    align-self: stretch;
+    margin-left: -1.5px;
+}
+
+.toc-marker-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: linear-gradient(var(--accent), var(--accent-2));
+}
+
+/* Compact dot rail on narrow screens */
+.site-nav--dots {
+    left: auto;
+    right: 0.6rem;
+}
+
+.site-nav--dots ul {
+    border-left: none;
+    gap: 0.35rem;
+}
+
+.site-nav--dots .toc-link {
+    padding: 0.35rem;
+}
+
+.site-nav--dots .toc-marker {
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    border-radius: 50%;
+    background: rgba(var(--accent-rgb), 0.25);
+}
+
+.site-nav--dots .toc-marker-fill {
+    inset: -2px;
+    border-radius: 50%;
+}
+
+@media (max-width: 600px) {
+    .site-nav--top {
+        top: 0.5rem;
+        width: calc(100% - 1rem);
+        padding: 0.45rem 0.5rem 0.45rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .nav-brand {
+        display: none;
+    }
+
+    .site-nav--top ul {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .nav-link {
+        font-size: 13px;
+        padding: 0.35rem 0.5rem;
+    }
+}
+
+/* Back to top */
+.toc-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-start;
+    margin-top: 0.25rem;
+    padding: 0.4rem 0.8rem;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: rgba(var(--accent-rgb), 0.06);
+    border: 1px solid rgba(var(--accent-rgb), 0.15);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.toc-top:hover {
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), 0.12);
+    border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+.toc-top svg {
+    font-size: 11px;
+}
+
+.site-nav--dots .toc-top {
+    align-self: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    justify-content: center;
+}
+
+/* Phones: no room beside the content for the dot rail, so only a floating
+   back-to-top button remains, in the bottom-right corner */
+@media (max-width: 600px) {
+    .site-nav--dots {
+        top: auto;
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+        right: 1rem;
+        margin: 0;
+    }
+
+    .site-nav--dots ul {
+        display: none;
+    }
+
+    .site-nav--dots .toc-top {
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        color: var(--accent);
+        background: var(--card-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-color: rgba(var(--accent-rgb), 0.3);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .site-nav--dots .toc-top svg {
+        font-size: 15px;
+    }
+}

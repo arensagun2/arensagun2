@@ -24,8 +24,8 @@
 
 .experience-card {
     border-radius: 12px;
-    border: 1px solid rgba(55, 0, 255, 0.1);
-    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(var(--accent-rgb), 0.1);
+    background: var(--card-bg);
     backdrop-filter: blur(8px);
     padding: 1.25rem 1.5rem;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
@@ -50,18 +50,18 @@
 .experience-role {
     font-size: 1rem;
     font-weight: 600;
-    color: #111;
+    color: var(--text-strong);
 }
 
 .experience-company {
     font-size: 0.85rem;
-    color: #3700ff;
+    color: var(--accent);
     font-weight: 500;
 }
 
 .experience-period {
     font-size: 0.8rem;
-    color: #888;
+    color: var(--text-subtle);
     white-space: nowrap;
     padding-top: 0.15rem;
 }
@@ -76,7 +76,7 @@
 
 .experience-bullets li {
     font-size: 14px;
-    color: #444;
+    color: var(--text-body);
     line-height: 1.6;
 }
 

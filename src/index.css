@@ -1,13 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
 
 :root {
-  font-family: "Libre Franklin", sans-serif;
+  font-family: "Google Sans", "Product Sans", system-ui, sans-serif;
   font-optical-sizing: auto;
-  font-weight: 200;
+  font-weight: 400;
   font-style: normal;
 
+  /* Follows the device's light/dark setting */
   color-scheme: light dark;
-  
+
+  /* Light theme (default) */
+  --bg: #f5f5f5;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --text: #000;
+  --text-strong: #181818;
+  --text-body: #444;
+  --text-muted: #555;
+  --text-subtle: #888;
+  --accent: #3700ff;
+  --accent-2: #7b4fff;
+  --accent-rgb: 55, 0, 255;
+  --accent-contrast: #fff;
+  --shadow-rgb: 0, 0, 0;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -19,11 +34,48 @@
   padding: 1rem;
   box-sizing: border-box;
 
-  --foreground: 24,24,24;
-  --background: 255,255,255;
-  background-color: whitesmoke;
-  color: #000;
+  background-color: var(--bg);
+  color: var(--text);
   cursor: default;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f13;
+    --card-bg: rgba(28, 28, 36, 0.7);
+    --text: #f2f2f5;
+    --text-strong: #f5f5f7;
+    --text-body: #c8c8d0;
+    --text-muted: #a8a8b3;
+    --text-subtle: #80808c;
+    --accent: #9d85ff;
+    --accent-2: #c4b5ff;
+    --accent-rgb: 157, 133, 255;
+    --accent-contrast: #0f0f13;
+    --shadow-rgb: 0, 0, 0;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+/* Shared animated section heading */
+.section-title-bar {
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 0.5rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -38,5 +90,41 @@ body {
   }
   body {
     padding: 0.5rem 0;
+  }
+}
+
+/* ---------- Scrollbar ----------
+   Chrome, Edge and Safari use the ::-webkit-scrollbar rules (a slim, rounded,
+   accent-gradient thumb on a transparent track). Firefox only supports the
+   standard properties, so they're scoped to Firefox: in Chromium, setting
+   scrollbar-color would switch off the richer webkit styles. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  /* The transparent border + padding-box clip makes the thumb look slim and float off the edge */
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(var(--accent), var(--accent-2)) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@supports (-moz-appearance: none) {
+  :root {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--accent-rgb), 0.6) transparent;
   }
 }

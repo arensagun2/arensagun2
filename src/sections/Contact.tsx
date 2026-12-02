@@ -1,24 +1,25 @@
 import './styles/Contact.css'
 import { contact } from '../lang/en-us'
 import { motion } from 'motion/react'
-import { FaPhone, FaEnvelope, FaLocationDot } from 'react-icons/fa6'
+import { SectionTitle } from '../components/Reveal'
+import { inViewProps, revealItem, staggerContainer } from '../components/revealVariants'
+import { FaPhone, FaEnvelope, FaLocationDot, FaGithub } from 'react-icons/fa6'
 
 const contactItems = [
     { label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, '')}`, Icon: FaPhone },
     { label: "Email", value: contact.email, href: `mailto:${contact.email}`, Icon: FaEnvelope },
+    { label: "GitHub Organization", value: contact.githubOrg.name, href: contact.githubOrg.link, Icon: FaGithub },
     { label: "Location", value: contact.location, href: undefined, Icon: FaLocationDot },
 ]
 
 function Contact() {
     return (
-        <div className='contact'>
-            <h1>Contact</h1>
+        <section className='contact' id='contact'>
+            <SectionTitle>Contact</SectionTitle>
             <motion.div
                 className='contact-card'
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4 }}
+                variants={staggerContainer}
+                {...inViewProps}
             >
                 {contactItems.map(({ label, value, href, Icon }) => {
                     const content = (
@@ -31,17 +32,23 @@ function Contact() {
                         </>
                     )
                     return href ? (
-                        <a key={label} href={href} className='contact-item'>
+                        <motion.a
+                            key={label}
+                            href={href}
+                            className='contact-item'
+                            variants={revealItem}
+                            {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                        >
                             {content}
-                        </a>
+                        </motion.a>
                     ) : (
-                        <div key={label} className='contact-item'>
+                        <motion.div key={label} className='contact-item' variants={revealItem}>
                             {content}
-                        </div>
+                        </motion.div>
                     )
                 })}
             </motion.div>
-        </div>
+        </section>
     )
 }
 

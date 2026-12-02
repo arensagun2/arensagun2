@@ -10,10 +10,10 @@
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(55, 0, 255, 0.08) 0%,
-    rgba(55, 0, 255, 0.05) 25%,
+    rgba(var(--accent-rgb), 0.08) 0%,
+    rgba(var(--accent-rgb), 0.05) 25%,
     rgba(100, 50, 255, 0.025) 50%,
-    rgba(55, 0, 255, 0) 70%
+    rgba(var(--accent-rgb), 0) 70%
   );
   filter: blur(40px);
 }

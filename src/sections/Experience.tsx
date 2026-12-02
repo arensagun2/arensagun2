@@ -1,21 +1,16 @@
 import './styles/Experience.css'
 import { experience } from '../lang/en-us'
 import { motion } from 'motion/react'
+import { SectionTitle } from '../components/Reveal'
+import { inViewProps, revealItem, staggerContainer } from '../components/revealVariants'
 
 function Experience() {
     return (
-        <div className='experience'>
-            <h1>Experience</h1>
-            <div className='experience-list'>
+        <section className='experience' id='experience'>
+            <SectionTitle>Experience</SectionTitle>
+            <motion.div className='experience-list' variants={staggerContainer} {...inViewProps}>
                 {experience.map((job, i) => (
-                    <motion.div
-                        key={i}
-                        className='experience-card'
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: i * 0.08 }}
-                    >
+                    <motion.div key={i} className='experience-card' variants={revealItem}>
                         <div className='experience-header'>
                             <div className='experience-meta'>
                                 <span className='experience-role'>{job.role}</span>
@@ -23,15 +18,26 @@ function Experience() {
                             </div>
                             <span className='experience-period'>{job.period}</span>
                         </div>
-                        <ul className='experience-bullets'>
+                        <motion.ul
+                            className='experience-bullets'
+                            variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.25 } } }}
+                        >
                             {job.bullets.map((b, j) => (
-                                <li key={j}>{b}</li>
+                                <motion.li
+                                    key={j}
+                                    variants={{
+                                        hidden: { opacity: 0, x: -12 },
+                                        show: { opacity: 1, x: 0, transition: { duration: 0.35 } },
+                                    }}
+                                >
+                                    {b}
+                                </motion.li>
                             ))}
-                        </ul>
+                        </motion.ul>
                     </motion.div>
                 ))}
-            </div>
-        </div>
+            </motion.div>
+        </section>
     )
 }
 

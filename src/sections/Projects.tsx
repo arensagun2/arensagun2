@@ -1,22 +1,31 @@
 import './styles/Projects.css'
 import { projects } from '../lang/en-us';
 import { motion } from 'motion/react';
+import { SectionTitle } from '../components/Reveal'
+import { inViewProps, revealItem, staggerContainer } from '../components/revealVariants';
 
 function Projects() {
     return (
-        <motion.div className='projects'>
-            <h1>Projects</h1>
-            <div className='projects-container'>
+        <section className='projects' id='projects'>
+            <SectionTitle>Projects</SectionTitle>
+            <motion.div className='projects-container' variants={staggerContainer} {...inViewProps}>
                 {projects.map((project) => (
                     <motion.div
                         key={project.name}
                         className='project'
-                        whileHover={{ y: -4 }}
-                        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                        variants={revealItem}
+                        whileHover={{ y: -4, transition: { type: 'spring', stiffness: 300, damping: 20 } }}
                     >
                         {project.image && (
                             <div className='project-image'>
-                                <img src={project.image} alt={project.name} />
+                                <motion.img
+                                    src={project.image}
+                                    alt={project.name}
+                                    variants={{
+                                        hidden: { scale: 1.15 },
+                                        show: { scale: 1, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1] } },
+                                    }}
+                                />
                             </div>
                         )}
                         <div className='project-body'>
@@ -35,8 +44,8 @@ function Projects() {
                         </div>
                     </motion.div>
                 ))}
-            </div>
-        </motion.div>
+            </motion.div>
+        </section>
     )
 }
 

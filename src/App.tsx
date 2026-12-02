@@ -6,6 +6,7 @@ import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Contact from './sections/Contact';
 import Header from './sections/Header';
+import Nav from './sections/Nav';
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'motion/react';
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
           translateY: useMotionTemplate`${smoothY}px`,
         }}
       />
+      <Nav />
       <div className='main-body'>
       <Header />
       <div className='content-body'>
