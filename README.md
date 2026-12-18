@@ -1,6 +1,6 @@
 # My Portfolio
 
-A personal portfolio website built with ViteJS and Typscript to show my skills and my work!
+My technical portfolio
 
 ## Link
 
@@ -8,6 +8,6 @@ A personal portfolio website built with ViteJS and Typscript to show my skills a
 
 ## Built Using
 
-* Vite
-* Typescript
-* Claude
+* HTML
+* CSS
+* JavaScript

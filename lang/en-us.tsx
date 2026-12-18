@@ -1,8 +1,3 @@
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
-import { faFileLines, faPeopleGroup } from '@fortawesome/free-solid-svg-icons'
-import stemUpImg from '../assets/StemUp.png'
-import clickyImg from '../assets/Clicky.png'
-
 // Name
 export const fullname = "ArenJosiah Sagun"
 export const nickname = "Ian"
@@ -14,24 +9,14 @@ export const bachelor = "Bachelors of Science 2024"
 // Social Links
 export const socialLinks = [
     {
-        name: "Resume", 
-        link: "/cv-iansagun.pdf", 
-        icon: faFileLines
-    },
-    {
         name: "GitHub", 
         link: "https://github.com/arensagun2", 
-        icon: faGithub
+        icon: "../public/logos/github-logo.png"
     },
     {
         name: "LinkedIn", 
         link: "https://www.linkedin.com/in/arenjosiah-sagun-9b5959267", 
-        icon: faLinkedin
-    },
-    {
-        name: "PlainForge (GitHub organization)",
-        link: "https://github.com/PlainForge",
-        icon: faPeopleGroup
+        icon: "../public/logos/linkedin-logo.png"
     }
 ]
 
@@ -133,14 +118,12 @@ export const projects = [
         name: "StemUp",
         link: "https://stemup.web.app/",
         desc: "A web application made for students to access STEM resources, tools, and collaborative learning in one place.",
-        image: stemUpImg,
         tags: ["React", "Firebase", "TypeScript", "Flutter"]
     },
     {
         name: "Clicky",
         link: "https://clickyio.web.app",
         desc: "A web game about clicking dots",
-        image: clickyImg,
         tags: ["React", "TypeScript"]
     }
 ]
